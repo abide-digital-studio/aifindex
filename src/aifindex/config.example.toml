@@ -1,0 +1,48 @@
+# aifindex 設定檔
+# 第一次執行 start 腳本、選好資料夾之後，會自動產生到使用者資料夾（位置用 config 指令查）。
+# 修改後重新執行 start 腳本就會生效。
+
+# 要索引的資料夾，可以放好幾個，例如：roots = ["D:/Work", "~/Documents/projects"]
+# 只放工作資料夾，不要放密碼、客戶資料或個人資料，也不要放整個家目錄。
+# . 開頭的資料夾，和 Library、AppData 這類系統資料夾，不能當成索引範圍。
+roots = []
+
+# 要不要存文字檔的開頭。預設 false，只存檔名、位置、大小和修改時間。
+# 改成 true 之後，你接上的 AI 看得到這些文字。改回 false，下次掃描會清掉已存的內容。
+store_summary = false
+
+# 每個文字檔最多存幾個字（store_summary = true 才有作用）
+summary_chars = 400
+
+# 超過這個大小（bytes）的檔案不讀內容
+max_summary_bytes = 1048576
+
+# 索引資料庫位置。留空 = 預設的本機資料夾。
+# 不可放在 NAS、網路磁碟、Google Drive、OneDrive 或 iCloud 同步資料夾。
+db_path = ""
+
+# INDEX.md 概要的位置。留空 = 和資料庫同一個資料夾。
+export_path = ""
+
+# 監聽時，每隔幾小時完整檢查一次，補上睡眠或關機期間的變動
+reconcile_hours = 24
+
+# 另外要排除的資料夾和檔案，可以用萬用字元，例如：exclude_files = ["*報價*"]
+# 內建的排除清單一定有效，這裡只能再加，不能拿掉。內建清單見 docs/COMMANDS.md。
+exclude_dirs = []
+exclude_files = []
+
+# 會讀開頭文字的副檔名（store_summary = true 才有作用）
+text_extensions = [
+    ".txt", ".md", ".markdown", ".rst", ".csv", ".tsv", ".log",
+    ".json", ".jsonc", ".yaml", ".yml", ".toml", ".ini", ".cfg", ".conf", ".xml",
+    ".html", ".htm", ".css", ".scss", ".less",
+    ".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx", ".vue", ".svelte",
+    ".py", ".ipynb", ".rb", ".php", ".java", ".kt", ".kts", ".swift", ".go", ".rs",
+    ".c", ".h", ".cpp", ".hpp", ".cc", ".cs", ".m", ".mm", ".dart", ".lua", ".r",
+    ".sql", ".sh", ".bash", ".zsh", ".ps1", ".bat", ".cmd",
+    ".typ", ".tex",
+]
+
+# 沒有副檔名但要讀開頭文字的檔名
+text_filenames = ["Dockerfile", "Makefile", "README", "LICENSE", "Procfile", ".gitignore"]
